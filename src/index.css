@@ -1,0 +1,330 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 12% 97%;
+    --foreground: 40 5% 17%;
+    --card: 0 0% 100%;
+    --card-foreground: 40 5% 17%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 40 5% 17%;
+    --primary: 40 3% 38%;
+    --primary-foreground: 45 20% 98%;
+    --secondary: 40 7% 93%;
+    --secondary-foreground: 40 5% 22%;
+    --muted: 40 7% 94%;
+    --muted-foreground: 40 4% 46%;
+    --accent: 40 6% 92%;
+    --accent-foreground: 40 5% 17%;
+    --destructive: 0 84% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 40 6% 89%;
+    --input: 40 6% 86%;
+    --ring: 40 3% 42%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 40 4% 13%;
+    --foreground: 45 14% 95%;
+    --card: 40 4% 17%;
+    --card-foreground: 45 14% 95%;
+    --popover: 40 4% 17%;
+    --popover-foreground: 45 14% 95%;
+    --primary: 43 99% 49%;
+    --primary-foreground: 40 4% 13%;
+    --secondary: 40 4% 22%;
+    --secondary-foreground: 45 10% 90%;
+    --muted: 40 4% 21%;
+    --muted-foreground: 45 4% 64%;
+    --accent: 43 18% 23%;
+    --accent-foreground: 45 14% 95%;
+    --destructive: 0 76% 56%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 40 4% 25%;
+    --input: 40 4% 27%;
+    --ring: 43 99% 49%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter Variable", Inter, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    letter-spacing: -0.011em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3 {
+    letter-spacing: -0.022em;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* TipTap rich editor clean Apple-like styling */
+.ProseMirror {
+  outline: none;
+  min-height: 280px;
+  line-height: 1.65;
+}
+
+.ProseMirror h1 {
+  @apply text-2xl font-semibold tracking-tight mt-5 mb-2;
+}
+
+.ProseMirror h2 {
+  @apply text-lg font-semibold tracking-tight mt-4 mb-1.5 text-foreground;
+}
+
+.ProseMirror h3 {
+  @apply text-base font-semibold mt-3 mb-1;
+}
+
+.ProseMirror p {
+  @apply my-1.5 text-sm leading-relaxed;
+}
+
+.ProseMirror ul:not([data-type="taskList"]) {
+  @apply list-disc pl-5 my-2 space-y-1 text-sm;
+}
+
+.ProseMirror ol {
+  @apply list-decimal pl-5 my-2 space-y-1 text-sm;
+}
+
+.ProseMirror ul[data-type="taskList"] {
+  @apply list-none pl-0 my-2 space-y-1.5;
+}
+
+.ProseMirror ul[data-type="taskList"] li {
+  @apply flex items-start gap-2 text-sm;
+}
+
+.ProseMirror ul[data-type="taskList"] li > label {
+  @apply flex items-center pt-1 select-none cursor-pointer;
+}
+
+.ProseMirror ul[data-type="taskList"] li > label input[type="checkbox"] {
+  @apply h-4 w-4 rounded border-border accent-primary cursor-pointer;
+}
+
+.ProseMirror ul[data-type="taskList"] li[data-checked="true"] > div {
+  @apply line-through text-muted-foreground;
+}
+
+.ProseMirror pre {
+  @apply bg-secondary/80 border border-border rounded-lg p-3 my-3 font-mono text-xs overflow-x-auto;
+}
+
+.ProseMirror code {
+  @apply bg-secondary px-1.5 py-0.5 rounded font-mono text-xs;
+}
+
+.ProseMirror pre code {
+  @apply bg-transparent p-0;
+}
+
+.ProseMirror table {
+  @apply w-full border-collapse my-3 text-sm overflow-hidden rounded-lg border border-border;
+}
+
+.ProseMirror th,
+.ProseMirror td {
+  @apply border border-border px-3 py-1.5 text-left align-top;
+}
+
+.ProseMirror th {
+  @apply bg-secondary/70 font-medium;
+}
+
+.ProseMirror blockquote {
+  @apply border-l-2 border-primary/40 pl-3 italic text-muted-foreground my-2;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  @apply text-muted-foreground/60 float-left h-0 pointer-events-none;
+}
+
+@keyframes pomodoro-breathe {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.72;
+  }
+}
+
+@keyframes pomodoro-ripple {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.45;
+  }
+  75%, 100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+
+@keyframes pomodoro-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pomodoro-tip-pulse {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.15;
+  }
+}
+
+@keyframes pomodoro-eq {
+  0%, 100% {
+    transform: scaleY(0.38);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes pomodoro-wave-front {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-256px);
+  }
+}
+
+@keyframes pomodoro-wave-back {
+  from {
+    transform: translateX(-256px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes pomodoro-bubble {
+  0% {
+    transform: translateY(0) scale(0.65);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-28px) scale(1.05);
+    opacity: 0;
+  }
+}
+
+.animate-pomodoro-breathe {
+  animation: pomodoro-breathe 4s ease-in-out infinite;
+}
+
+.animate-pomodoro-ripple {
+  animation: pomodoro-ripple 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-pomodoro-orbit {
+  animation: pomodoro-orbit 18s linear infinite;
+}
+
+.animate-pomodoro-orbit-reverse {
+  animation: pomodoro-orbit 28s linear infinite reverse;
+}
+
+.animate-pomodoro-tip {
+  animation: pomodoro-tip-pulse 1.8s ease-in-out infinite;
+}
+
+.animate-pomodoro-eq {
+  animation: pomodoro-eq 0.9s ease-in-out infinite;
+}
+
+.animate-pomodoro-wave-front {
+  animation: pomodoro-wave-front 4.6s linear infinite;
+}
+
+.animate-pomodoro-wave-back {
+  animation: pomodoro-wave-back 7.2s linear infinite;
+}
+
+.animate-pomodoro-bubble {
+  animation: pomodoro-bubble 3.6s ease-in infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pomodoro-breathe,
+  .animate-pomodoro-ripple,
+  .animate-pomodoro-orbit,
+  .animate-pomodoro-orbit-reverse,
+  .animate-pomodoro-tip,
+  .animate-pomodoro-eq,
+  .animate-pomodoro-wave-front,
+  .animate-pomodoro-wave-back,
+  .animate-pomodoro-bubble {
+    animation: none !important;
+  }
+}
+
+/* Clean PDF Print Mode */
+@media print {
+  :root,
+  .dark {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 9%;
+    --secondary: 240 6% 95%;
+    --secondary-foreground: 240 8% 16%;
+    --muted: 240 6% 95%;
+    --muted-foreground: 240 4% 40%;
+    --border: 240 6% 88%;
+  }
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  aside,
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  .print-avoid-break {
+    break-inside: avoid;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+}
